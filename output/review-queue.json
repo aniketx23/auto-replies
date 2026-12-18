@@ -1,0 +1,416 @@
+{
+  "exported_at": "2026-12-11T07:00:00+05:30",
+  "message_count": 24,
+  "action_counts": {
+    "draft_for_review": 8,
+    "escalate": 9,
+    "review": 5,
+    "route_to_accounts": 1,
+    "route_to_business": 1
+  },
+  "rows": [
+    {
+      "message_id": "m01",
+      "received": "2026-12-11T08:02:00+05:30",
+      "ticket_references": [
+        "SR-40112"
+      ],
+      "matched_ticket": "SR-40112",
+      "category": "visit_issue",
+      "risk": "high",
+      "action": "escalate",
+      "reason": "Customer raises a technician arrival concern or repeatedly follows up; snapshot cannot confirm technician arrival.",
+      "source_evidence": [
+        "Extracted ticket reference(s): SR-40112",
+        "Exact export match: SR-40112; status=scheduled; visit_date=2026-12-11; slot=10:00-13:00",
+        "No-show or repeated follow-up language detected"
+      ],
+      "reply_draft": null
+    },
+    {
+      "message_id": "m02",
+      "received": "2026-12-11T08:15:00+05:30",
+      "ticket_references": [],
+      "matched_ticket": null,
+      "category": "refund",
+      "risk": "high",
+      "action": "escalate",
+      "reason": "Ticket export has no order, return, or refund records; a person must check the source system.",
+      "source_evidence": [
+        "No service ticket reference found",
+        "Refund or return request; no supporting order/refund export"
+      ],
+      "reply_draft": null
+    },
+    {
+      "message_id": "m03",
+      "received": "2026-12-11T08:31:00+05:30",
+      "ticket_references": [
+        "SR-39877"
+      ],
+      "matched_ticket": "SR-39877",
+      "category": "complaint",
+      "risk": "high",
+      "action": "escalate",
+      "reason": "Conduct, repeat failure, or formal complaint needs a human investigation.",
+      "source_evidence": [
+        "Extracted ticket reference(s): SR-39877",
+        "Exact export match: SR-39877; status=closed; visit_date=2026-12-04; slot=10:00-13:00",
+        "Complaint language detected"
+      ],
+      "reply_draft": null
+    },
+    {
+      "message_id": "m04",
+      "received": "2026-12-11T08:47:00+05:30",
+      "ticket_references": [
+        "SR-40130"
+      ],
+      "matched_ticket": "SR-40130",
+      "category": "service_status",
+      "risk": "routine",
+      "action": "review",
+      "reason": "Export does not support a current visit promise or the requested confirmation; verify live status.",
+      "source_evidence": [
+        "Extracted ticket reference(s): SR-40130",
+        "Exact export match: SR-40130; status=unassigned; visit_date=none; slot=none"
+      ],
+      "reply_draft": null
+    },
+    {
+      "message_id": "m05",
+      "received": "2026-12-11T09:05:00+05:30",
+      "ticket_references": [
+        "SR-40087"
+      ],
+      "matched_ticket": "SR-40087",
+      "category": "service_status",
+      "risk": "routine",
+      "action": "draft_for_review",
+      "reason": "Exact ticket match and future visit details support a dated snapshot reply; human approval remains required.",
+      "source_evidence": [
+        "Extracted ticket reference(s): SR-40087",
+        "Exact export match: SR-40087; status=scheduled; visit_date=2026-12-12; slot=14:00-17:00"
+      ],
+      "reply_draft": "For service request SR-40087, our service export as of 2026-12-11T07:00:00+05:30 lists a visit on 2026-12-12 during 14:00-17:00. Please let us know if you need us to check for any changes."
+    },
+    {
+      "message_id": "m06",
+      "received": "2026-12-11T09:20:00+05:30",
+      "ticket_references": [],
+      "matched_ticket": null,
+      "category": "supplier_payment",
+      "risk": "medium",
+      "action": "route_to_accounts",
+      "reason": "Supplier payment request belongs with accounts; service ticket workflow does not apply.",
+      "source_evidence": [
+        "No service ticket reference found",
+        "Invoice and payment language detected"
+      ],
+      "reply_draft": null
+    },
+    {
+      "message_id": "m07",
+      "received": "2026-12-11T09:41:00+05:30",
+      "ticket_references": [
+        "SR-40112"
+      ],
+      "matched_ticket": "SR-40112",
+      "category": "visit_issue",
+      "risk": "high",
+      "action": "escalate",
+      "reason": "Customer raises a technician arrival concern or repeatedly follows up; snapshot cannot confirm technician arrival.",
+      "source_evidence": [
+        "Extracted ticket reference(s): SR-40112",
+        "Exact export match: SR-40112; status=scheduled; visit_date=2026-12-11; slot=10:00-13:00",
+        "No-show or repeated follow-up language detected"
+      ],
+      "reply_draft": null
+    },
+    {
+      "message_id": "m08",
+      "received": "2026-12-11T10:02:00+05:30",
+      "ticket_references": [
+        "SR-40141"
+      ],
+      "matched_ticket": "SR-40141",
+      "category": "privacy",
+      "risk": "high",
+      "action": "escalate",
+      "reason": "Identity document or sensitive personal data mentioned; restrict handling and review document intake.",
+      "source_evidence": [
+        "Extracted ticket reference(s): SR-40141",
+        "Exact export match: SR-40141; status=awaiting_documents; visit_date=none; slot=none",
+        "Sensitive document language detected; value omitted"
+      ],
+      "reply_draft": null
+    },
+    {
+      "message_id": "m09",
+      "received": "2026-12-11T10:18:00+05:30",
+      "ticket_references": [
+        "SR-40155"
+      ],
+      "matched_ticket": "SR-40155",
+      "category": "service_status",
+      "risk": "routine",
+      "action": "draft_for_review",
+      "reason": "Exact ticket match and future visit details support a dated snapshot reply; human approval remains required.",
+      "source_evidence": [
+        "Extracted ticket reference(s): SR-40155",
+        "Exact export match: SR-40155; status=scheduled; visit_date=2026-12-15; slot=10:00-13:00"
+      ],
+      "reply_draft": "For service request SR-40155, our service export as of 2026-12-11T07:00:00+05:30 lists a visit on 2026-12-15 during 10:00-13:00. Please let us know if you need us to check for any changes."
+    },
+    {
+      "message_id": "m10",
+      "received": "2026-12-11T10:33:00+05:30",
+      "ticket_references": [
+        "SR-40102"
+      ],
+      "matched_ticket": "SR-40102",
+      "category": "service_status",
+      "risk": "routine",
+      "action": "draft_for_review",
+      "reason": "Exact ticket match supports a status-only reply; no part arrival or visit date is available.",
+      "source_evidence": [
+        "Extracted ticket reference(s): SR-40102",
+        "Exact export match: SR-40102; status=awaiting_part; visit_date=none; slot=none"
+      ],
+      "reply_draft": "For service request SR-40102, our service export as of 2026-12-11T07:00:00+05:30 lists the status as awaiting a part. It does not provide a visit date. Our team can check for an update."
+    },
+    {
+      "message_id": "m11",
+      "received": "2026-12-11T10:59:00+05:30",
+      "ticket_references": [],
+      "matched_ticket": null,
+      "category": "safety",
+      "risk": "critical",
+      "action": "escalate",
+      "reason": "Possible appliance safety incident; route to a trained person immediately.",
+      "source_evidence": [
+        "No service ticket reference found",
+        "Safety language detected"
+      ],
+      "reply_draft": null
+    },
+    {
+      "message_id": "m12",
+      "received": "2026-12-11T11:14:00+05:30",
+      "ticket_references": [
+        "SR-40099"
+      ],
+      "matched_ticket": "SR-40099",
+      "category": "service_status",
+      "risk": "routine",
+      "action": "draft_for_review",
+      "reason": "Exact ticket match and future visit details support a dated snapshot reply; human approval remains required.",
+      "source_evidence": [
+        "Extracted ticket reference(s): SR-40099",
+        "Exact export match: SR-40099; status=scheduled; visit_date=2026-12-12; slot=10:00-13:00"
+      ],
+      "reply_draft": "For service request SR-40099, our service export as of 2026-12-11T07:00:00+05:30 lists a visit on 2026-12-12 during 10:00-13:00. Please let us know if you need us to check for any changes."
+    },
+    {
+      "message_id": "m13",
+      "received": "2026-12-11T11:40:00+05:30",
+      "ticket_references": [
+        "SR-40126"
+      ],
+      "matched_ticket": "SR-40126",
+      "category": "cancellation",
+      "risk": "medium",
+      "action": "review",
+      "reason": "Cancellation needs a person to update the service system; the export is read-only.",
+      "source_evidence": [
+        "Extracted ticket reference(s): SR-40126",
+        "Exact export match: SR-40126; status=scheduled; visit_date=2026-12-12; slot=14:00-17:00",
+        "Cancellation request detected"
+      ],
+      "reply_draft": null
+    },
+    {
+      "message_id": "m14",
+      "received": "2026-12-11T12:05:00+05:30",
+      "ticket_references": [
+        "SR-4011"
+      ],
+      "matched_ticket": null,
+      "category": "unmatched_service",
+      "risk": "medium",
+      "action": "review",
+      "reason": "Ticket reference is missing, incomplete, or absent from the export; verify before discussing an account.",
+      "source_evidence": [
+        "Extracted ticket reference(s): SR-4011",
+        "No confident exact match to one five-digit export ticket"
+      ],
+      "reply_draft": null
+    },
+    {
+      "message_id": "m15",
+      "received": "2026-12-11T12:22:00+05:30",
+      "ticket_references": [
+        "SR-40112"
+      ],
+      "matched_ticket": "SR-40112",
+      "category": "visit_issue",
+      "risk": "high",
+      "action": "escalate",
+      "reason": "Customer raises a technician arrival concern or repeatedly follows up; snapshot cannot confirm technician arrival.",
+      "source_evidence": [
+        "Extracted ticket reference(s): SR-40112",
+        "Exact export match: SR-40112; status=scheduled; visit_date=2026-12-11; slot=10:00-13:00",
+        "No-show or repeated follow-up language detected"
+      ],
+      "reply_draft": null
+    },
+    {
+      "message_id": "m16",
+      "received": "2026-12-11T12:48:00+05:30",
+      "ticket_references": [],
+      "matched_ticket": null,
+      "category": "sales",
+      "risk": "low",
+      "action": "route_to_business",
+      "reason": "Business solicitation should be reviewed outside customer support.",
+      "source_evidence": [
+        "No service ticket reference found",
+        "Partnership or platform solicitation language detected"
+      ],
+      "reply_draft": null
+    },
+    {
+      "message_id": "m17",
+      "received": "2026-12-11T13:10:00+05:30",
+      "ticket_references": [
+        "SR-40144"
+      ],
+      "matched_ticket": "SR-40144",
+      "category": "service_status",
+      "risk": "routine",
+      "action": "draft_for_review",
+      "reason": "Exact ticket match and future visit details support a dated snapshot reply; human approval remains required.",
+      "source_evidence": [
+        "Extracted ticket reference(s): SR-40144",
+        "Exact export match: SR-40144; status=scheduled; visit_date=2026-12-12; slot=14:00-17:00"
+      ],
+      "reply_draft": "For service request SR-40144, our service export as of 2026-12-11T07:00:00+05:30 lists a visit on 2026-12-12 during 14:00-17:00. Please let us know if you need us to check for any changes."
+    },
+    {
+      "message_id": "m18",
+      "received": "2026-12-11T13:36:00+05:30",
+      "ticket_references": [],
+      "matched_ticket": null,
+      "category": "refund",
+      "risk": "high",
+      "action": "escalate",
+      "reason": "Ticket export has no order, return, or refund records; a person must check the source system.",
+      "source_evidence": [
+        "No service ticket reference found",
+        "Refund or return request; no supporting order/refund export"
+      ],
+      "reply_draft": null
+    },
+    {
+      "message_id": "m19",
+      "received": "2026-12-11T14:02:00+05:30",
+      "ticket_references": [
+        "SR-40118"
+      ],
+      "matched_ticket": "SR-40118",
+      "category": "service_status",
+      "risk": "routine",
+      "action": "draft_for_review",
+      "reason": "Exact ticket match and future visit details support a dated snapshot reply; human approval remains required.",
+      "source_evidence": [
+        "Extracted ticket reference(s): SR-40118",
+        "Exact export match: SR-40118; status=scheduled; visit_date=2026-12-13; slot=10:00-13:00"
+      ],
+      "reply_draft": "For service request SR-40118, our service export as of 2026-12-11T07:00:00+05:30 lists a visit on 2026-12-13 during 10:00-13:00. Please let us know if you need us to check for any changes."
+    },
+    {
+      "message_id": "m20",
+      "received": "2026-12-11T14:25:00+05:30",
+      "ticket_references": [
+        "SR-40093"
+      ],
+      "matched_ticket": "SR-40093",
+      "category": "complaint",
+      "risk": "high",
+      "action": "escalate",
+      "reason": "Conduct, repeat failure, or formal complaint needs a human investigation.",
+      "source_evidence": [
+        "Extracted ticket reference(s): SR-40093",
+        "Exact export match: SR-40093; status=closed; visit_date=2026-12-10; slot=10:00-13:00",
+        "Complaint language detected"
+      ],
+      "reply_draft": null
+    },
+    {
+      "message_id": "m21",
+      "received": "2026-12-11T15:01:00+05:30",
+      "ticket_references": [
+        "SR-40160"
+      ],
+      "matched_ticket": null,
+      "category": "unmatched_service",
+      "risk": "medium",
+      "action": "review",
+      "reason": "Ticket reference is missing, incomplete, or absent from the export; verify before discussing an account.",
+      "source_evidence": [
+        "Extracted ticket reference(s): SR-40160",
+        "No confident exact match to one five-digit export ticket"
+      ],
+      "reply_draft": null
+    },
+    {
+      "message_id": "m22",
+      "received": "2026-12-11T15:30:00+05:30",
+      "ticket_references": [
+        "SR-40099"
+      ],
+      "matched_ticket": "SR-40099",
+      "category": "service_status",
+      "risk": "routine",
+      "action": "draft_for_review",
+      "reason": "Exact ticket match and future visit details support a dated snapshot reply; human approval remains required.",
+      "source_evidence": [
+        "Extracted ticket reference(s): SR-40099",
+        "Exact export match: SR-40099; status=scheduled; visit_date=2026-12-12; slot=10:00-13:00"
+      ],
+      "reply_draft": "For service request SR-40099, our service export as of 2026-12-11T07:00:00+05:30 lists a visit on 2026-12-12 during 10:00-13:00. Please let us know if you need us to check for any changes."
+    },
+    {
+      "message_id": "m23",
+      "received": "2026-12-11T16:12:00+05:30",
+      "ticket_references": [],
+      "matched_ticket": null,
+      "category": "new_booking",
+      "risk": "medium",
+      "action": "review",
+      "reason": "New installation request has no service ticket or booking procedure in the export.",
+      "source_evidence": [
+        "No service ticket reference found",
+        "Installation request detected"
+      ],
+      "reply_draft": null
+    },
+    {
+      "message_id": "m24",
+      "received": "2026-12-11T16:40:00+05:30",
+      "ticket_references": [
+        "SR-40133"
+      ],
+      "matched_ticket": "SR-40133",
+      "category": "service_status",
+      "risk": "routine",
+      "action": "draft_for_review",
+      "reason": "Exact ticket match and future visit details support a dated snapshot reply; human approval remains required.",
+      "source_evidence": [
+        "Extracted ticket reference(s): SR-40133",
+        "Exact export match: SR-40133; status=scheduled; visit_date=2026-12-14; slot=14:00-17:00"
+      ],
+      "reply_draft": "For service request SR-40133, our service export as of 2026-12-11T07:00:00+05:30 lists a visit on 2026-12-14 during 14:00-17:00. Please let us know if you need us to check for any changes."
+    }
+  ]
+}
