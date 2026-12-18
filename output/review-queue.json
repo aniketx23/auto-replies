@@ -2,9 +2,9 @@
   "exported_at": "2026-12-11T07:00:00+05:30",
   "message_count": 24,
   "action_counts": {
-    "draft_for_review": 8,
-    "escalate": 9,
-    "review": 5,
+    "draft_for_review": 7,
+    "escalate": 11,
+    "review": 4,
     "route_to_accounts": 1,
     "route_to_business": 1
   },
@@ -23,7 +23,7 @@
       "source_evidence": [
         "Extracted ticket reference(s): SR-40112",
         "Exact export match: SR-40112; status=scheduled; visit_date=2026-12-11; slot=10:00-13:00",
-        "No-show or repeated follow-up language detected"
+        "Technician arrival or repeated follow-up language detected"
       ],
       "reply_draft": null
     },
@@ -67,13 +67,14 @@
         "SR-40130"
       ],
       "matched_ticket": "SR-40130",
-      "category": "service_status",
-      "risk": "routine",
-      "action": "review",
-      "reason": "Export does not support a current visit promise or the requested confirmation; verify live status.",
+      "category": "visit_issue",
+      "risk": "high",
+      "action": "escalate",
+      "reason": "Customer raises a technician arrival concern or repeatedly follows up; snapshot cannot confirm technician arrival.",
       "source_evidence": [
         "Extracted ticket reference(s): SR-40130",
-        "Exact export match: SR-40130; status=unassigned; visit_date=none; slot=none"
+        "Exact export match: SR-40130; status=unassigned; visit_date=none; slot=none",
+        "Technician arrival or repeated follow-up language detected"
       ],
       "reply_draft": null
     },
@@ -123,7 +124,7 @@
       "source_evidence": [
         "Extracted ticket reference(s): SR-40112",
         "Exact export match: SR-40112; status=scheduled; visit_date=2026-12-11; slot=10:00-13:00",
-        "No-show or repeated follow-up language detected"
+        "Technician arrival or repeated follow-up language detected"
       ],
       "reply_draft": null
     },
@@ -260,7 +261,7 @@
       "source_evidence": [
         "Extracted ticket reference(s): SR-40112",
         "Exact export match: SR-40112; status=scheduled; visit_date=2026-12-11; slot=10:00-13:00",
-        "No-show or repeated follow-up language detected"
+        "Technician arrival or repeated follow-up language detected"
       ],
       "reply_draft": null
     },
@@ -286,15 +287,16 @@
         "SR-40144"
       ],
       "matched_ticket": "SR-40144",
-      "category": "service_status",
-      "risk": "routine",
-      "action": "draft_for_review",
-      "reason": "Exact ticket match and future visit details support a dated snapshot reply; human approval remains required.",
+      "category": "visit_issue",
+      "risk": "high",
+      "action": "escalate",
+      "reason": "Customer raises a technician arrival concern or repeatedly follows up; snapshot cannot confirm technician arrival.",
       "source_evidence": [
         "Extracted ticket reference(s): SR-40144",
-        "Exact export match: SR-40144; status=scheduled; visit_date=2026-12-12; slot=14:00-17:00"
+        "Exact export match: SR-40144; status=scheduled; visit_date=2026-12-12; slot=14:00-17:00",
+        "Technician arrival or repeated follow-up language detected"
       ],
-      "reply_draft": "For service request SR-40144, our service export as of 2026-12-11T07:00:00+05:30 lists a visit on 2026-12-12 during 14:00-17:00. Please let us know if you need us to check for any changes."
+      "reply_draft": null
     },
     {
       "message_id": "m18",

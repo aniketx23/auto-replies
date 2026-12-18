@@ -28,7 +28,7 @@ python3 -m unittest tests/test_auto_replies.py
 
 ## Sample output
 
-The committed output covers 24 messages: **8 drafts for review, 9 escalations, 5 other human reviews, 1 accounts route, and 1 business route**. See [review-queue.md](output/review-queue.md) for the readable queue and [review-queue.json](output/review-queue.json) for structured rows.
+The committed output covers 24 messages: **7 drafts for review, 11 escalations, 4 other human reviews, 1 accounts route, and 1 business route**. See [review-queue.md](output/review-queue.md) for the readable queue and [review-queue.json](output/review-queue.json) for structured rows.
 
 ## Limits and next step
 

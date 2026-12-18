@@ -10,7 +10,7 @@ All drafts require approval. No email is sent.
 - Action: escalate (risk: high)
 - Matched ticket: SR-40112
 - Reason: Customer raises a technician arrival concern or repeatedly follows up; snapshot cannot confirm technician arrival.
-- Source evidence: Extracted ticket reference(s): SR-40112; Exact export match: SR-40112; status=scheduled; visit_date=2026-12-11; slot=10:00-13:00; No-show or repeated follow-up language detected
+- Source evidence: Extracted ticket reference(s): SR-40112; Exact export match: SR-40112; status=scheduled; visit_date=2026-12-11; slot=10:00-13:00; Technician arrival or repeated follow-up language detected
 
 ## m02 — refund
 
@@ -26,12 +26,12 @@ All drafts require approval. No email is sent.
 - Reason: Conduct, repeat failure, or formal complaint needs a human investigation.
 - Source evidence: Extracted ticket reference(s): SR-39877; Exact export match: SR-39877; status=closed; visit_date=2026-12-04; slot=10:00-13:00; Complaint language detected
 
-## m04 — service_status
+## m04 — visit_issue
 
-- Action: review (risk: routine)
+- Action: escalate (risk: high)
 - Matched ticket: SR-40130
-- Reason: Export does not support a current visit promise or the requested confirmation; verify live status.
-- Source evidence: Extracted ticket reference(s): SR-40130; Exact export match: SR-40130; status=unassigned; visit_date=none; slot=none
+- Reason: Customer raises a technician arrival concern or repeatedly follows up; snapshot cannot confirm technician arrival.
+- Source evidence: Extracted ticket reference(s): SR-40130; Exact export match: SR-40130; status=unassigned; visit_date=none; slot=none; Technician arrival or repeated follow-up language detected
 
 ## m05 — service_status
 
@@ -53,7 +53,7 @@ All drafts require approval. No email is sent.
 - Action: escalate (risk: high)
 - Matched ticket: SR-40112
 - Reason: Customer raises a technician arrival concern or repeatedly follows up; snapshot cannot confirm technician arrival.
-- Source evidence: Extracted ticket reference(s): SR-40112; Exact export match: SR-40112; status=scheduled; visit_date=2026-12-11; slot=10:00-13:00; No-show or repeated follow-up language detected
+- Source evidence: Extracted ticket reference(s): SR-40112; Exact export match: SR-40112; status=scheduled; visit_date=2026-12-11; slot=10:00-13:00; Technician arrival or repeated follow-up language detected
 
 ## m08 — privacy
 
@@ -112,7 +112,7 @@ All drafts require approval. No email is sent.
 - Action: escalate (risk: high)
 - Matched ticket: SR-40112
 - Reason: Customer raises a technician arrival concern or repeatedly follows up; snapshot cannot confirm technician arrival.
-- Source evidence: Extracted ticket reference(s): SR-40112; Exact export match: SR-40112; status=scheduled; visit_date=2026-12-11; slot=10:00-13:00; No-show or repeated follow-up language detected
+- Source evidence: Extracted ticket reference(s): SR-40112; Exact export match: SR-40112; status=scheduled; visit_date=2026-12-11; slot=10:00-13:00; Technician arrival or repeated follow-up language detected
 
 ## m16 — sales
 
@@ -121,13 +121,12 @@ All drafts require approval. No email is sent.
 - Reason: Business solicitation should be reviewed outside customer support.
 - Source evidence: No service ticket reference found; Partnership or platform solicitation language detected
 
-## m17 — service_status
+## m17 — visit_issue
 
-- Action: draft_for_review (risk: routine)
+- Action: escalate (risk: high)
 - Matched ticket: SR-40144
-- Reason: Exact ticket match and future visit details support a dated snapshot reply; human approval remains required.
-- Source evidence: Extracted ticket reference(s): SR-40144; Exact export match: SR-40144; status=scheduled; visit_date=2026-12-12; slot=14:00-17:00
-- Draft for approval: For service request SR-40144, our service export as of 2026-12-11T07:00:00+05:30 lists a visit on 2026-12-12 during 14:00-17:00. Please let us know if you need us to check for any changes.
+- Reason: Customer raises a technician arrival concern or repeatedly follows up; snapshot cannot confirm technician arrival.
+- Source evidence: Extracted ticket reference(s): SR-40144; Exact export match: SR-40144; status=scheduled; visit_date=2026-12-12; slot=14:00-17:00; Technician arrival or repeated follow-up language detected
 
 ## m18 — refund
 

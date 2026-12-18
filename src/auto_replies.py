@@ -4,17 +4,24 @@ from __future__ import annotations
 import argparse
 import json
 import re
-from datetime import datetime
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-TICKET_REF = re.compile(r"(?<![A-Za-z0-9])SR[\s-]*(\d{4,6})(?!\d)", re.I)
+TICKET_REF = re.compile(r"(?<![A-Za-z0-9_])SR[\s-]*(\d{4,6})(?![A-Za-z0-9_])", re.I)
 SENSITIVE = re.compile(r"\baadhaar\b|\bidentity document\b|\bpersonal data\b", re.I)
 SAFETY = re.compile(r"\bburning\b|\bsmell of burning\b|\bfire\b|\bsmoke\b|\bshock\b|\belectrical\b|\bis it safe\b", re.I)
 COMPLAINT = re.compile(r"\bconsumer forum\b|\brude\b|\bextra in cash\b|\bwrong technician behaviour\b|\bthird visit\b", re.I)
 REFUND = re.compile(r"\brefund\b|\breturned\b|\bmoney back\b", re.I)
 CANCEL = re.compile(r"\bcancel\b", re.I)
 NO_SHOW = re.compile(r"\bnobody\b|\bstill nobody\b|\bthird mail\b|\bday off\b", re.I)
+ARRIVAL_CONCERN = re.compile(
+    r"\btechnician\b.*\b(kab|when|where|visit|confirm|come|arriv|today|tomorrow)\b"
+    r"|\b(kab|when|where)\b.*\btechnician\b"
+    r"|\btechnician visit\b"
+    r"|\bvisit\b.*\b(confirm|tomorrow|today)\b",
+    re.I,
+)
 
 
 def read_input(path: Path) -> dict[str, Any]:
@@ -46,6 +53,13 @@ def read_input(path: Path) -> dict[str, Any]:
 
 def references(text: str) -> list[str]:
     return sorted({"SR-" + match.group(1) for match in TICKET_REF.finditer(text)})
+
+
+def timestamp_key(value: str) -> datetime:
+    parsed = datetime.fromisoformat(value)
+    if parsed.tzinfo is None:
+        parsed = parsed.replace(tzinfo=timezone.utc)
+    return parsed.astimezone(timezone.utc)
 
 
 def classify(message: dict[str, str], tickets: dict[str, dict[str, Any]], exported_at: str) -> dict[str, Any]:
@@ -86,10 +100,10 @@ def classify(message: dict[str, str], tickets: dict[str, dict[str, Any]], export
         category, risk, action = "refund", "high", "escalate"
         reason = "Ticket export has no order, return, or refund records; a person must check the source system."
         evidence.append("Refund or return request; no supporting order/refund export")
-    elif NO_SHOW.search(text):
+    elif ARRIVAL_CONCERN.search(text) or NO_SHOW.search(text):
         category, risk, action = "visit_issue", "high", "escalate"
         reason = "Customer raises a technician arrival concern or repeatedly follows up; snapshot cannot confirm technician arrival."
-        evidence.append("No-show or repeated follow-up language detected")
+        evidence.append("Technician arrival or repeated follow-up language detected")
     elif CANCEL.search(text):
         category, risk, action = "cancellation", "medium", "review"
         reason = "Cancellation needs a person to update the service system; the export is read-only."
@@ -133,7 +147,7 @@ def build_queue(data: dict[str, Any]) -> dict[str, Any]:
     export = data["open_tickets_export"]
     tickets = {row["ticket"]: row for row in export["tickets"]}
     rows = [classify(message, tickets, export["exported_at"]) for message in data["inbox"]]
-    rows.sort(key=lambda row: (row["received"], row["message_id"]))
+    rows.sort(key=lambda row: (timestamp_key(row["received"]), row["message_id"]))
     counts = {key: sum(row["action"] == key for row in rows) for key in sorted({row["action"] for row in rows})}
     return {"exported_at": export["exported_at"], "message_count": len(rows), "action_counts": counts, "rows": rows}
 
