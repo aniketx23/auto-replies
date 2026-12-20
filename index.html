@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="A privacy-safe review queue for a sample customer support inbox." />
+    <title>Support inbox review queue</title>
+    <link rel="stylesheet" href="demo.css" />
+    <script src="demo.js" defer></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="masthead">
+        <div class="topline">
+          <span class="eyebrow">OPERATIONS / SUPPORT INBOX</span>
+          <span class="topline-note">Client snapshot · 11 Dec 2026</span>
+        </div>
+        <div class="masthead-grid">
+          <div>
+            <p class="kicker">A human-readable first pass</p>
+            <h1>Every message has a next move.</h1>
+            <p class="lede">
+              A conservative review queue for a one-day support inbox and its service-ticket snapshot.
+              Evidence first, automatic sending never.
+            </p>
+          </div>
+          <aside class="guardrail" role="note">
+            <span class="guardrail-mark" aria-hidden="true">↗</span>
+            <div>
+              <strong>Human approval required</strong>
+              <p>This demo creates drafts for review. No email is sent and no ticket is changed.</p>
+            </div>
+          </aside>
+        </div>
+      </header>
+
+      <main>
+        <section class="section-block" aria-labelledby="snapshot-heading">
+          <div class="section-heading">
+            <span class="section-number">01</span>
+            <div>
+              <p class="section-label">Snapshot</p>
+              <h2 id="snapshot-heading">One day of support, made legible.</h2>
+            </div>
+            <span id="load-status" class="load-status" role="status">Loading queue…</span>
+          </div>
+          <div id="summary-cards" class="summary-grid" aria-live="polite"></div>
+        </section>
+
+        <section class="section-block queue-section" aria-labelledby="queue-heading">
+          <div class="section-heading queue-heading">
+            <span class="section-number">02</span>
+            <div>
+              <p class="section-label">Review queue</p>
+              <h2 id="queue-heading">What should happen next?</h2>
+            </div>
+          </div>
+
+          <div class="controls" id="filters">
+            <label class="control search-control">
+              <span>Find a message</span>
+              <input id="search" type="search" placeholder="Search ID, action, ticket, reason…" autocomplete="off" />
+            </label>
+            <label class="control">
+              <span>Action</span>
+              <select id="action-filter">
+                <option value="all">All decisions</option>
+                <option value="draft_for_review">Draft for review</option>
+                <option value="escalate">Escalate</option>
+                <option value="review">Human review</option>
+                <option value="route_to_accounts">Accounts</option>
+                <option value="route_to_business">Business</option>
+              </select>
+            </label>
+            <p id="visible-count" class="visible-count" role="status"></p>
+          </div>
+
+          <div class="table-frame">
+            <table>
+              <caption class="sr-only">Support inbox review decisions</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Message</th>
+                  <th scope="col">Classification</th>
+                  <th scope="col">Decision</th>
+                  <th scope="col">Ticket</th>
+                  <th scope="col">Why</th>
+                </tr>
+              </thead>
+              <tbody id="queue-body"></tbody>
+            </table>
+            <div id="empty-state" class="empty-state" hidden>
+              <strong>No matching messages.</strong>
+              <span>Try a different search or action filter.</span>
+            </div>
+            <div id="error-state" class="empty-state error-state" hidden>
+              <strong>The queue could not load.</strong>
+              <span>Run the CLI first, then reload this page.</span>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <span>Built from a read-only ticket snapshot.</span>
+        <span>Every draft stays with a person.</span>
+      </footer>
+    </div>
+  </body>
+</html>

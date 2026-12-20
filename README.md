@@ -30,6 +30,16 @@ python3 -m unittest tests/test_auto_replies.py
 
 The committed output covers 24 messages: **7 drafts for review, 11 escalations, 4 other human reviews, 1 accounts route, and 1 business route**. See [review-queue.md](output/review-queue.md) for the readable queue and [review-queue.json](output/review-queue.json) for structured rows.
 
+## Live demo
+
+Preview the read-only browser page from the repository root:
+
+```sh
+python3 -m http.server 4173
+```
+
+Open `http://127.0.0.1:4173/`. It loads the committed review queue, shows all 24 decisions, and exposes only privacy-safe fields. It has no backend, API key, email integration, or send control.
+
 ## Limits and next step
 
 This is a one-day, read-only sample from an export captured before the emails. It cannot see subsequent ticket changes, confirm a technician's location, inspect attachments, validate identity, verify order/refund facts, cancel service, or make a new booking. Category detection uses explicit phrases; language variants and unseen patterns need human review and more sample data. Before any live deployment, connect approved source systems, add a reviewer correction workflow, and measure false matches and escalations on a larger labeled sample. There is no model, API, email integration, or automatic sending.
