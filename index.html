@@ -33,6 +33,46 @@
           </aside>
         </div>
       </header>
+      <section class="section-block workflow-block" aria-labelledby="workflow-heading">
+        <div class="section-heading">
+          <span class="section-number">00</span>
+          <div>
+            <p class="section-label">Guided run</p>
+            <h2 id="workflow-heading">See the first pass happen.</h2>
+          </div>
+        </div>
+        <div class="workflow-card">
+          <div class="workflow-intro">
+            <p>
+              Play back the committed sample run from inbox snapshot to human-review queue.
+              This browser walkthrough is read-only; the executable one-command flow is in the repository.
+            </p>
+            <div class="workflow-actions">
+              <button id="run-demo" class="primary-button" type="button">Play sample review</button>
+              <span id="run-status" class="workflow-status" role="status">Ready to play the sample run.</span>
+            </div>
+          </div>
+          <ol class="pipeline" aria-label="Sample review workflow">
+            <li data-step="snapshot" data-state="pending">
+              <span class="step-index">1</span>
+              <span><strong>Load snapshot</strong><small>Inbox date and ticket export</small></span>
+            </li>
+            <li data-step="evidence" data-state="pending">
+              <span class="step-index">2</span>
+              <span><strong>Check evidence</strong><small>Exact ticket matches and safety signals</small></span>
+            </li>
+            <li data-step="decisions" data-state="pending">
+              <span class="step-index">3</span>
+              <span><strong>Review decisions</strong><small>All 24 messages get a next move</small></span>
+            </li>
+            <li data-step="queue" data-state="pending">
+              <span class="step-index">4</span>
+              <span><strong>Open queue</strong><small>Drafts stay with a person</small></span>
+            </li>
+          </ol>
+          <p class="workflow-note">No mailbox is connected. No email is sent. No ticket is changed.</p>
+        </div>
+      </section>
 
       <main>
         <section class="section-block" aria-labelledby="snapshot-heading">
@@ -42,12 +82,14 @@
               <p class="section-label">Snapshot</p>
               <h2 id="snapshot-heading">One day of support, made legible.</h2>
             </div>
-            <span id="load-status" class="load-status" role="status">Loading queue…</span>
+            <span id="load-status" class="load-status" role="status">Ready to play sample run</span>
           </div>
-          <div id="summary-cards" class="summary-grid" aria-live="polite"></div>
+          <div id="summary-cards" class="summary-grid" aria-live="polite">
+            <div class="summary-placeholder">Play the sample review to load its 24 decisions.</div>
+          </div>
         </section>
 
-        <section class="section-block queue-section" aria-labelledby="queue-heading">
+        <section id="queue-section" class="section-block queue-section" aria-labelledby="queue-heading" hidden>
           <div class="section-heading queue-heading">
             <span class="section-number">02</span>
             <div>
@@ -98,6 +140,36 @@
               <span>Run the CLI first, then reload this page.</span>
             </div>
           </div>
+          <section id="detail-panel" class="detail-panel" aria-labelledby="detail-heading" hidden>
+            <div class="detail-heading">
+              <div>
+                <p class="section-label">Message detail</p>
+                <h3 id="detail-heading">Select a message</h3>
+              </div>
+              <button id="close-detail" class="text-button" type="button">Close</button>
+            </div>
+            <p id="detail-meta" class="detail-meta"></p>
+            <div class="detail-grid">
+              <div class="detail-block">
+                <h4>Why this decision</h4>
+                <p id="detail-reason"></p>
+              </div>
+              <div class="detail-block">
+                <h4>Source evidence</h4>
+                <ul id="detail-evidence" class="evidence-list"></ul>
+              </div>
+            </div>
+            <div class="draft-review" id="draft-review" hidden>
+              <div>
+                <p class="section-label">Draft for approval</p>
+                <p id="detail-draft" class="draft-copy"></p>
+              </div>
+              <button id="approve-draft" class="secondary-button" type="button">Approve locally</button>
+            </div>
+            <p id="detail-safety" class="detail-safety">
+              This is a browser demo. Approval changes only this page; no email is sent.
+            </p>
+          </section>
         </section>
       </main>
 
